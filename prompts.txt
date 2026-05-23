@@ -1,0 +1,29 @@
+The aim 01: Generate all strict TypeScript interfaces for a clothing brand e-commerce app using DummyJSON
+Actual prompt: Generate strict TypeScript models for the LOOM clothing store. Include interfaces for Product, ProductsResponse, Category, CartItem, AuthUser, LoginPayload, ToastMessage, and union types SortOption and SizeOption. Ensure zero usage of any types.
+
+The aim 02: Build a NavBar.vue in Vue 3 that becomes opaque on scroll using @vueuse/core useScroll
+Actual prompt: Create a Vue 3 SFC for NavBar.vue. Use script setup and TypeScript. Use @vueuse/core useScroll to watch window scroll. Transition the background from transparent on load to bg-cream/90 dark:bg-charcoal/90 with a blur and bottom border after scrolling past 80px. Include logo, nav links, dynamic slide-down search bar, dark mode toggler, auth dropdown, and bag icon.
+
+The aim 03: Create a HeroBanner.vue with a GSAP word-stagger animation and parallax scroll effect
+Actual prompt: Create a Vue 3 SFC for HeroBanner.vue with a full h-screen viewport and radial gradient mesh. Assign custom refs to words in the editorial title and use GSAP in onMounted to trigger a word-stagger entrance (y: 60, opacity: 0, stagger: 0.15). Add bounce indicator, and bind scrolling parallax using useScroll.
+
+The aim 04: Scaffold the Pinia cartStore with size-aware add/remove and localStorage persistence
+Actual prompt: Scaffold a Pinia store in Vue 3 for cartStore.ts. Track items in a CartItem array. Make adding items size-aware (duplicate products with different sizes are tracked as separate line items). Include quantity steppers, subtotal computed properties, and write a watcher to automatically synchronize state to localStorage under loom_cart.
+
+The aim 05: Build a ProductCard.vue with image crossfade on hover and a slide-up add-to-bag button
+Actual prompt: Create a ProductCard.vue component using script setup. Include primary image thumbnails and a secondary hover crossfade (if product.images[1] exists) with ease-out opacity. Show discount badge, heart toggle wishlist, sizes row, and quick add buttons sliding up on card hover.
+
+The aim 06: Create a ProductModal.vue with mobile bottom-sheet and desktop centered modal layouts
+Actual prompt: Create a ProductModal.vue component supporting two responsive layouts: a slide-up bottom sheet on mobile and a split-column centered overlay on desktop. Fetch individual product details whenever productId changes. Show image selectors, review stars, size validation warning, stock threshold alerts, and disabled states when out of stock.
+
+The aim 07: Implement a CartSidebar.vue with TransitionGroup animations for item add/remove
+Actual prompt: Build a right-side sliding drawer CartSidebar.vue component in Vue 3. Show items count, product info, size, quantity adjusters, and subtotal. Wrap the shopping bag items in a TransitionGroup to animate entries and exits smoothly with a translation transform.
+
+The aim 08: Add a GSAP ScrollTrigger stagger animation to the product grid in HomeView.vue
+Actual prompt: Build a HomeView.vue linking the e-commerce layout together. Create a product grid with a 1px gap to establish a tile-wall editorial look. Use nextTick and native IntersectionObservers to stagger grid entry cards (transition-delay of index * 80ms) for a premium, lightweight loading effect on scroll.
+
+The aim 09: Build a ToastNotification.vue system using a singleton composable and TransitionGroup
+Actual prompt: Implement a singleton composable useToast.ts managing a list of active ToastMessages with auto-dismiss timeouts (3000ms). Create a ToastNotification.vue stacked panel fixed at the bottom-right and transition notifications in/out using a Teleport portal.
+
+The aim 10: Implement dark mode toggle with Tailwind dark: classes and localStorage preference
+Actual prompt: Setup Tailwind dark: classes across all LOOM layouts. Create a toggle action in the NavBar class, dynamically add/remove the 'dark' class from the documentElement, and persist the preference key 'loom_dark' in localStorage.

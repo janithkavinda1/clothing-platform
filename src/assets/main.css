@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-cream:      #F5F0E8;   /* page background (light) */
+  --color-charcoal:   #1C1C1E;   /* primary text, nav bg */
+  --color-sand:       #C9A96E;   /* brand accent / CTA buttons */
+  --color-sand-light: #E8D5B0;   /* hover states */
+  --color-blush:      #E8D5C4;   /* card hover overlay */
+  --color-slate:      #6B7280;   /* secondary text */
+  --color-white:      #FFFFFF;
+  --color-dark-bg:    #111111;   /* dark mode page background */
+  --color-dark-card:  #1E1E1E;   /* dark mode card background */
+}
+
+/* Custom base styles */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  overflow-x: hidden;
+}
+
+.dark body {
+  background-color: var(--color-dark-bg);
+  color: var(--color-cream);
+}
+
+/* Utility to hide scrollbars */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Page Transition */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.25s ease;
+}
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
+/* Modal enter/leave */
+.modal-enter-active {
+  transition: all 0.3s ease;
+}
+.modal-leave-active {
+  transition: all 0.25s ease;
+}
+.modal-enter-from {
+  opacity: 0;
+  transform: scale(0.96);
+}
+.modal-leave-to {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/* Mobile bottom sheet */
+.sheet-enter-active {
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.sheet-leave-active {
+  transition: transform 0.28s ease-in;
+}
+.sheet-enter-from {
+  transform: translateY(100%);
+}
+.sheet-leave-to {
+  transform: translateY(100%);
+}
+
+/* Toast stacking */
+.toast-enter-active {
+  transition: all 0.3s ease;
+}
+.toast-leave-active {
+  transition: all 0.25s ease;
+}
+.toast-enter-from {
+  opacity: 0;
+  transform: translateX(40px) translateY(0);
+}
+.toast-leave-to {
+  opacity: 0;
+  transform: translateX(40px) translateY(0);
+}
+
+/* Cart item list */
+.cart-item-enter-active {
+  transition: all 0.3s ease;
+}
+.cart-item-leave-active {
+  transition: all 0.2s ease;
+  position: absolute;
+  width: calc(100% - 2rem); /* Account for padding */
+}
+.cart-item-enter-from {
+  opacity: 0;
+  transform: translateX(16px);
+}
+.cart-item-leave-to {
+  opacity: 0;
+  transform: translateX(16px);
+}
+.cart-item-move {
+  transition: transform 0.3s ease;
+}
+
+/* Image swap in modal/detail */
+.img-swap-enter-active {
+  transition: opacity 0.35s ease;
+}
+.img-swap-leave-active {
+  transition: opacity 0.35s ease;
+  position: absolute;
+}
+.img-swap-enter-from {
+  opacity: 0;
+}
+.img-swap-leave-to {
+  opacity: 0;
+}
+
+/* Premium Navigation Underline Slide-in */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  height: 1px;
+  width: 0;
+  background-color: currentColor;
+  transition: width 0.3s ease;
+}
+.nav-link-underline:hover::after {
+  width: 100%;
+}
